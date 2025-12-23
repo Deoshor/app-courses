@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Онлайн курсы между репетиторами и студентами</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .main-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+        
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .main-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .highlight {
+            color: #ffd166;
+            font-weight: 700;
+        }
+        
+        /* Subject Cards */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .subject-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: #4a6491;
+        }
+        
+        .subject-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .math { color: #ef476f; }
+        .english { color: #06d6a0; }
+        .physics { color: #118ab2; }
+        .chemistry { color: #ffd166; }
+        .programming { color: #073b4c; }
+        .history { color: #7209b7; }
+        
+        .subject-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .subject-desc {
+            color: #666;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+        
+        .tutor-count {
+            display: inline-block;
+            background: #f0f4f8;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #4a6491;
+            font-weight: 600;
+        }
+        
+        /* Features Section */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 25px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            color: #4a6491;
+            margin-bottom: 15px;
+        }
+        
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #06d6a0, #0cb48a);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(6, 214, 160, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(6, 214, 160, 0.4);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .main-subtitle {
+                font-size: 1.2rem;
+                padding: 0 10px;
+            }
+            
+            .subject-card {
+                padding: 20px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .main-header {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1 class="main-title">LearnHub</h1>
+            <h2 class="main-subtitle">
+                <span class="highlight">Онлайн-платформа</span> для соединения репетиторов и студентов. 
+                Изучайте <span class="highlight">английский, математику, физику, программирование</span> 
+                и другие предметы с лучшими преподавателями
+            </h2>
+            <a href="#subjects" class="cta-button">
+                <i class="fas fa-search"></i> Найти репетитора
+            </a>
+        </header>
+        
+        <section class="features">
+            <div class="feature">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>500+ Репетиторов</h3>
+                <p>Профессиональные преподаватели с проверенными отзывами</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-laptop-house"></i>
+                <h3>Онлайн-занятия</h3>
+                <p>Удобные видеоуроки с интерактивной доской</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-handshake"></i>
+                <h3>Прямое общение</h3>
+                <p>Связывайтесь с репетиторами напрямую без посредников</p>
+            </div>
+        </section>
+        
+        <section id="subjects">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px; color: #2c3e50;">
+                Популярные направления
+            </h2>
+            
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <div class="subject-icon english">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3 class="subject-title">Английский язык</h3>
+                    <p class="subject-desc">Разговорный английский, подготовка к экзаменам, бизнес-английский</p>
+                    <span class="tutor-count">150+ репетиторов</span>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon math">
+                        <i class="fas fa-square-root-alt"></i>
+                    </div>
+                    <h3 class="subject-title">Математика</h3>
+                    <p class="subject-desc">Алгебра, геометрия, математический анализ, подготовка к ЕГЭ</p>
+                    <span class="tutor-count">120+ репетиторов</span>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon physics">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3 class="subject-title">Физика</h3>
+                    <p class="subject-desc">Школьная программа, олимпиадная физика, подготовка к экзаменам</p>
+                    <span class="tutor-count">80+ репетиторов</span>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon programming">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="subject-title">Программирование</h3>
+                    <p class="subject-desc">Python, JavaScript, Java, C++, веб-разработка, алгоритмы</p>
+                    <span class="tutor-count">95+ репетиторов</span>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon chemistry">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 class="subject-title">Химия</h3>
+                    <p class="subject-desc">Органическая и неорганическая химия, подготовка к ОГЭ и ЕГЭ</p>
+                    <span class="tutor-count">65+ репетиторов</span>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon history">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 class="subject-title">История</h3>
+                    <p class="subject-desc">Всемирная история, история России, подготовка к экзаменам</p>
+                    <span class="tutor-count">45+ репетиторов</span>
+                </div>
+            </div>
+        </section>
+        
+        <footer style="text-align: center; margin-top: 60px; padding: 30px; color: #666;">
+            <p>© 2024 LearnHub. Все права защищены.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                <i class="fas fa-envelope"></i> support@learnhub.ru | 
+                <i class="fas fa-phone"></i> 8-800-123-45-67
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Анимация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            // Анимация появления карточек
+            const cards = document.querySelectorAll('.subject-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Клик по карточке
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const subject = this.querySelector('.subject-title').textContent;
+                    alert(`Вы выбрали: ${subject}. Система подберет репетиторов по этому предмету!`);
+                });
+            });
+            
+            // Кнопка CTA
+            document.querySelector('.cta-button').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('#subjects').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+        });
+    </script>
+</body>
+</html>
